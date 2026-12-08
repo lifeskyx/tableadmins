@@ -106,21 +106,30 @@ tr.adm-top1:hover,tr.adm-top2:hover,tr.adm-top3:hover{filter:brightness(1.1);}
         background: transparent;
     }
 	
-html body .adm-wrap {
-    background: transparent !important;
+html body #adm-table.adm-wrap {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
     padding: 0 !important;
-    margin: 0 auto !important;
+    box-sizing: border-box;
+    background: #171a23 !important;
     box-shadow: none !important;
 }
 
-html body .adm-scroll {
-    margin-top: 0 !important;
-    margin-bottom: 0 !important;
-    box-shadow: none !important;
+html body #adm-table .adm-warns {
+    flex-direction: column;
+    align-items: flex-start;
+    flex-wrap: nowrap;
 }
+html body #adm-table .adm-scroll {
+    margin: 0 !important;
+    scrollbar-width: thin;
+    scrollbar-color: #454b59 transparent;
+}
+
 
     </style>
-    <meta name="table-version" content="155f169bc9cccd3de77801b4efad3efa248a94732d812c09311da86aee3b3140"></head>
+    <meta name="table-version" content="510eb25a21878a9cefb51f3e2da2610c09d8e1104f3e9e873040b4c18f722183"></head>
     <body>
 
     <div class="adm-wrap" id="adm-table">
