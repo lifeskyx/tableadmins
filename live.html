@@ -1,0 +1,18 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GreenTech RP</title>
+
+    <script>
+        const url = new URL('index.html', location.href);
+        url.searchParams.set('fresh', Date.now());
+        location.replace(url.href);
+    </script>
+</head>
+<body style="background:transparent;color:#aaa;">
+    Загрузка актуального состава...
+</body>
+</html>
