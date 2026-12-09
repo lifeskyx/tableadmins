@@ -1,0 +1,268 @@
+<!doctype html>
+    <html lang="ru">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <style>
+body{font-family:Arial,sans-serif;background:#111;margin:0;padding:20px 0;}
+
+.adm-wrap{max-width:1100px;margin:20px auto;color:#dfe4f0 !important;background:#171a23;border-radius:14px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.45);}
+.adm-wrap *{color:#dfe4f0 !important;box-sizing:border-box;}
+.adm-wrap p{margin:0;}
+.adm-sub{text-align:center;color:#8b93a7 !important;font-size:12px;margin-bottom:16px;}
+.adm-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.adm-scroll table{width:100%;min-width:860px;border-collapse:collapse;}
+.adm-scroll thead th{background:#1d2230;color:#aeb8cf !important;text-transform:uppercase;font-size:10px;letter-spacing:.8px;padding:11px 10px;text-align:left;border-bottom:1px solid #262b3a;}
+.adm-scroll tbody td{padding:11px 10px;border-bottom:1px solid #262b3a;font-size:13px;color:#dfe4f0 !important;vertical-align:middle;}
+.adm-scroll tbody tr.adm-member{transition:background .15s;}
+.adm-scroll tbody tr.adm-member:hover{background:#202634;}
+.adm-rank-row td{padding:9px 14px;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;background:rgba(255,255,255,.02);color:#dfe4f0 !important;}
+.adm-strip{display:inline-block;width:4px;height:13px;border-radius:2px;margin-right:8px;vertical-align:-2px;}
+.adm-count{float:right;font-weight:400;color:#8b93a7 !important;letter-spacing:0;text-transform:none;}
+.adm-nick{font-weight:600;text-decoration:none;}
+.adm-nick:hover{text-decoration:underline;}
+.adm-role{font-size:12px;padding:3px 8px;border-radius:6px;background:#232a3c;color:#aeb8cf !important;white-space:normal;display:inline-block;}
+tr.adm-top1{box-shadow:inset 0 0 0 2px #ffd24d,inset 0 0 18px rgba(255,210,77,.12);background:rgba(255,210,77,.07);}
+tr.adm-top2{box-shadow:inset 0 0 0 2px #cfd6e4,inset 0 0 18px rgba(207,214,228,.10);background:rgba(207,214,228,.06);}
+tr.adm-top3{box-shadow:inset 0 0 0 2px #e0965a,inset 0 0 18px rgba(224,150,90,.10);background:rgba(224,150,90,.07);}
+tr.adm-top1:hover,tr.adm-top2:hover,tr.adm-top3:hover{filter:brightness(1.1);}
+.adm-top1 .adm-nick::after{content:"🥇";font-size:14px;margin-left:6px;}
+.adm-top2 .adm-nick::after{content:"🥈";font-size:14px;margin-left:6px;}
+.adm-top3 .adm-nick::after{content:"🥉";font-size:14px;margin-left:6px;}
+.adm-warns{display:flex;gap:6px;align-items:center;flex-wrap:wrap;}
+.adm-chip{position:relative;min-width:42px;text-align:center;padding:4px 6px;border-radius:6px;font-size:11px;font-weight:600;cursor:help;border:1px solid #3a4358;color:#9fe6a0 !important;background:rgba(70,180,90,.08);}
+.adm-chip.adm-full{color:#ff8a8a !important;background:rgba(220,70,70,.12);border-color:#5d3a44;}
+.adm-chip.adm-warn{color:#ffce5a !important;background:rgba(230,190,70,.10);border-color:#5d5436;}
+.adm-note{color:#8b93a7 !important;font-size:11px;font-style:italic;}
+.adm-chip .adm-tip{visibility:hidden;opacity:0;position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);width:max-content;max-width:240px;background:#20263a;border:1px solid #38415c;border-radius:10px;padding:10px 12px;font-size:11px;font-weight:400;line-height:1.5;text-align:left;color:#dfe4f0 !important;box-shadow:0 8px 22px rgba(0,0,0,.5);transition:opacity .15s;z-index:30;pointer-events:none;white-space:normal;}
+.adm-chip .adm-tip::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:#38415c;}
+.adm-chip:hover .adm-tip,.adm-chip:focus .adm-tip,.adm-chip:focus-within .adm-tip{visibility:visible;opacity:1;}
+.adm-tip .adm-tt{font-weight:700;color:#58a6ff !important;margin-bottom:4px;display:block;}
+.adm-tip .adm-wi{display:block;padding:4px 0;border-top:1px solid rgba(255,255,255,.07);color:#dfe4f0 !important;}
+.adm-tip .adm-wi:first-of-type{border-top:none;}
+.adm-tip b{color:#58a6ff !important;}
+.adm-tip .adm-empty{color:#8b93a7 !important;font-style:italic;}
+.adm-modal{position:fixed !important;top:0 !important;left:0 !important;right:0 !important;bottom:0 !important;width:100vw !important;height:100vh !important;margin:0 !important;padding:0 !important;transform:none !important;display:none;align-items:center;justify-content:center;z-index:99999 !important;background:rgba(5,7,12,.8);text-align:center;}
+.adm-modal:target{display:flex;}
+.adm-modal *{color:#dfe4f0 !important;}
+.adm-card{background:#171a23;border:1px solid #262b3a;border-radius:16px;padding:26px;width:320px;max-width:92vw;position:relative;z-index:2;margin:auto !important;}
+.adm-ava{width:70px;height:70px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;color:#10131b !important;}
+.adm-mnick{font-size:19px;font-weight:700;margin-bottom:4px;color:#dfe4f0 !important;word-break:break-word;}
+.adm-mrank{font-size:12px;font-weight:600;margin-bottom:4px;}
+.adm-mrole{color:#8b93a7 !important;font-size:12px;margin-bottom:16px;}
+.adm-vk{display:inline-block;padding:10px 24px;border-radius:10px;background:#0077ff;color:#ffffff !important;text-decoration:none;font-weight:600;font-size:13px;}
+.adm-vk:hover{background:#3392ff;}
+.adm-close{display:block;margin-top:14px;color:#8b93a7 !important;font-size:12px;}
+.adm-full-close{position:absolute;inset:0;cursor:default;}
+.adm-stats{padding:18px 20px 24px;text-align:center;font-size:13px;line-height:1.9;color:#dfe4f0 !important;}
+.adm-stats b{color:#dfe4f0 !important;}
+.adm-stats .s-red{color:#ff6f61 !important;}
+.adm-stats .s-blue{color:#00b3ff !important;}
+.adm-stats .s-green{color:#4ade80 !important;}
+.adm-stats .s-orange{color:#f39c12 !important;}
+.adm-stats .s-grey{color:#aab4c4 !important;}
+.adm-stats .s-teal{color:#2fa57a !important;}
+.adm-stats .s-yellow{color:#ffe14d !important;}
+@media (max-width:768px){
+  .adm-wrap{margin:10px;border-radius:10px;}
+  .adm-legend{gap:10px;font-size:10px;}
+  .adm-scroll table{min-width:760px;}
+  .adm-scroll tbody td,.adm-scroll thead th{padding:9px 8px;}
+}
+@media (max-width:480px){
+  .adm-legend{display:none;}
+  .adm-scroll table{min-width:680px;}
+}
+
+    html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: transparent !important;
+        color-scheme: dark;
+        scrollbar-width: thin;
+        scrollbar-color: #454b59 transparent;
+    }
+
+    ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: #454b59;
+        border-radius: 20px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: #687183;
+    }
+
+    ::-webkit-scrollbar-corner {
+        background: transparent;
+    }
+	
+html body #adm-table.adm-wrap {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box;
+    background: #171a23 !important;
+    box-shadow: none !important;
+}
+
+html body #adm-table .adm-warns {
+    flex-direction: column;
+    align-items: flex-start;
+    flex-wrap: nowrap;
+}
+html body #adm-table .adm-scroll {
+    margin: 0 !important;
+    scrollbar-width: thin;
+    scrollbar-color: #454b59 transparent;
+}
+html body #adm-table .adm-chip.adm-strict-active,
+html body #adm-table .adm-chip.adm-full {
+    color: #ff626e !important;
+    background: rgba(255, 65, 85, .13) !important;
+    border: 1px solid rgba(255, 65, 85, .65) !important;
+    box-shadow: 0 0 10px rgba(255, 65, 85, .25);
+    text-shadow: 0 0 8px rgba(255, 65, 85, .45);
+    font-weight: 700;
+}
+
+    </style>
+    <meta name="table-version" content="115c4501e49c13cdf41ff1a351e6c226bc82f44f0eba104befae212cb88e5f2a"></head>
+    <body>
+
+    <div class="adm-wrap" id="adm-table">
+    <div class="adm-scroll">
+    <table><thead><tr><th>№</th><th>Игровой никнейм</th><th>Роль</th><th>Дата назначения</th><th>Дата повышения</th><th>Выговоры</th><th>Пометки</th></tr></thead><tbody><tr class="adm-rank-row">
+        <td colspan="7">Руководство проекта
+        <span class="adm-count">· 0 чел.</span>
+        </td></tr><tr class="adm-rank-row">
+        <td colspan="7">Старшая администрация
+        <span class="adm-count">· 0 чел.</span>
+        </td></tr><tr class="adm-rank-row">
+        <td colspan="7">Администрация
+        <span class="adm-count">· 0 чел.</span>
+        </td></tr><tr class="adm-rank-row">
+        <td colspan="7">Младшая администрация
+        <span class="adm-count">· 0 чел.</span>
+        </td></tr><tr class="adm-rank-row">
+        <td colspan="7">Модераторы
+        <span class="adm-count">· 0 чел.</span>
+        </td></tr><tr class="adm-rank-row">
+        <td colspan="7">Младшая модерация
+        <span class="adm-count">· 0 чел.</span>
+        </td></tr><tr class="adm-rank-row">
+        <td colspan="7">Помощники по игре
+        <span class="adm-count">· 0 чел.</span>
+        </td></tr></tbody></table></div><div class="adm-stats" style="color:#dce1ed;font-weight:600;text-align:center"><div>Разработчики: <span style="color:#ff6f61;font-weight:600">0</span></div><div>Старшая администрация: <span style="color:#00b3ff;font-weight:600">0</span></div><div>Администрация: <span style="color:#4ade80;font-weight:600">0</span> · Младшая администрация: <span style="color:#2fa57a;font-weight:600">0</span></div><div>Модераторы: <span style="color:#f39c12;font-weight:600">0</span> · Младшая модерация: <span style="color:#ffe14d;font-weight:600">0</span></div><div>Помощники по игре: <span style="color:#aab4c4;font-weight:600">0</span></div><b>Всего: 0</b>
+    <div style="margin-top:18px;font-weight:400">Система поощрения администрации за месяц (+ к ДО за актив):</div>
+    <div style="font-weight:400">Топ 3 администратора за месяц — <b>+150 ДО</b> 🥇🥈🥉</div>
+    </div></div>
+    <script>
+(function(){
+
+    const meta = document.querySelector(
+        'meta[name="table-version"]'
+    );
+
+    if (!meta) return;
+
+    const current = meta.content;
+    let checking = false;
+
+    async function check() {
+
+        if (checking || document.hidden) return;
+
+        checking = true;
+
+        try {
+
+            const u = new URL(
+                'server2.html',
+                location.href
+            );
+
+            u.searchParams.set(
+                '_check',
+                Date.now()
+            );
+
+            const r = await fetch(u.href, {
+                cache: 'no-store'
+            });
+
+            if (!r.ok) return;
+
+            const doc = new DOMParser().parseFromString(
+                await r.text(),
+                'text/html'
+            );
+
+            const next = doc.querySelector(
+                'meta[name="table-version"]'
+            )?.content;
+
+            if (next && next !== current) {
+
+                const target = new URL(
+                    'server2.html',
+                    location.href
+                );
+
+                target.searchParams.set('_v', next);
+
+                target.searchParams.set(
+                    '_fresh',
+                    Date.now()
+                );
+
+                target.hash = location.hash;
+
+                location.replace(target.href);
+            }
+
+        } catch(e) {
+
+            console.warn(
+                'Проверка обновления:',
+                e
+            );
+
+        } finally {
+
+            checking = false;
+
+        }
+    }
+
+    check();
+
+    window.addEventListener(
+        'pageshow',
+        check
+    );
+
+    window.addEventListener(
+        'focus',
+        check
+    );
+
+    document.addEventListener(
+        'visibilitychange',
+        check
+    );
+
+    setInterval(check, 30000);
+
+})();
+</script></body></html>
