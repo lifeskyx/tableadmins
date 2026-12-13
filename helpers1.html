@@ -1,0 +1,99 @@
+<!doctype html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;background:transparent;color-scheme:dark}.gt-help{font:14px Arial,sans-serif;color:#edf2ee;background:#171a18;border:1px solid #303832;border-radius:12px;overflow:hidden}.gt-head{padding:20px;background:linear-gradient(120deg,#203b2d,#191d1a);border-left:4px solid #65d69a;font-size:22px;font-weight:bold}.gt-head small{display:block;color:#9eb4a5;font-size:13px;margin-top:6px;font-weight:normal}.gt-help table{width:100%;min-width:590px;border-collapse:collapse;text-align:center}.gt-help th{background:#222a24;color:#aab9ae;padding:14px 8px;font-size:12px}.gt-help td{padding:15px 8px;border-bottom:1px solid #2b302d}.gt-help tr:hover td{background:#202820}.gt-nick{color:#83e3a7;font-weight:bold}.gt-chip{display:inline-block;padding:6px 12px;border-radius:6px;background:#203c32;color:#75d9a2;cursor:help}.gt-warn{background:#493a23;color:#ffcb70}.gt-strict{background:#48272e;color:#ff8593}.gt-vk{color:#a9caff!important;text-decoration:none;background:#25374c;padding:7px 12px;border-radius:6px}.gt-empty{color:#929d96}</style><meta name="table-version" content="22ba68ed269fa4d7f5e36ba2dabc30e02007e7d21368d586cce29a62b3115da9"></head><body><div class="gt-help"><div class="gt-head">Состав помощников<small>Сервер №1</small></div><div style="overflow-x:auto"><table><thead><tr><th>Никнейм</th><th>Дата назначения</th><th>Выговоры</th><th>Строгие выговоры</th><th>ВКонтакте</th></tr></thead><tbody><tr><td colspan="5" class="gt-empty">Состав пока не заполнен.</td></tr></tbody></table></div></div><script>
+(function(){
+
+    const meta = document.querySelector(
+        'meta[name="table-version"]'
+    );
+
+    if (!meta) return;
+
+    const current = meta.content;
+    let checking = false;
+
+    async function check() {
+
+        if (checking || document.hidden) return;
+
+        checking = true;
+
+        try {
+
+            const u = new URL(
+                'helpers1.html',
+                location.href
+            );
+
+            u.searchParams.set(
+                '_check',
+                Date.now()
+            );
+
+            const r = await fetch(u.href, {
+                cache: 'no-store'
+            });
+
+            if (!r.ok) return;
+
+            const doc = new DOMParser().parseFromString(
+                await r.text(),
+                'text/html'
+            );
+
+            const next = doc.querySelector(
+                'meta[name="table-version"]'
+            )?.content;
+
+            if (next && next !== current) {
+
+                const target = new URL(
+                    'helpers1.html',
+                    location.href
+                );
+
+                target.searchParams.set('_v', next);
+
+                target.searchParams.set(
+                    '_fresh',
+                    Date.now()
+                );
+
+                target.hash = location.hash;
+
+                location.replace(target.href);
+            }
+
+        } catch(e) {
+
+            console.warn(
+                'Проверка обновления:',
+                e
+            );
+
+        } finally {
+
+            checking = false;
+
+        }
+    }
+
+    check();
+
+    window.addEventListener(
+        'pageshow',
+        check
+    );
+
+    window.addEventListener(
+        'focus',
+        check
+    );
+
+    document.addEventListener(
+        'visibilitychange',
+        check
+    );
+
+    setInterval(check, 30000);
+
+})();
+</script></body></html>
