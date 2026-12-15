@@ -25,7 +25,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html live.html _site/
-          for file in server2.html live2.html leaders2.html liveleaders2.html helpers1.html helpers2.html livehelpers1.html livehelpers2.html; do
+          for file in server2.html live2.html leaders2.html liveleaders2.html helpers1.html helpers2.html livehelpers1.html livehelpers2.html server3.html live3.html leaders3.html liveleaders3.html helpers3.html livehelpers3.html; do
             if [ -f "$file" ]; then cp "$file" _site/; fi
           done
           touch _site/.nojekyll
